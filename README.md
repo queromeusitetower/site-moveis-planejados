@@ -21,7 +21,7 @@ Website da Casa Nova, especializada em móveis planejados de alto padrão.
 ## 📁 Estrutura
 
 ```
-├── casa-nova-light.html      # Página principal
+├── index.html                # Página principal
 ├── Logo-Marrom-Casa-Novo-Marcenaria.webp
 ├── Logo-Branca-Casa-Novo-Marcenaria.webp
 ├── foto-dono.webp
