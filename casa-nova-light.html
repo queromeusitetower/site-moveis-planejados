@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Nova Móveis Planejados — Alto Padrão</title>
+<meta name="description" content="Móveis planejados de alto padrão, projetados com exclusividade e executados com perfeição.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --brown: #7A4E2D;
+    --brown-dark: #5C3A1E;
+    --brown-light: #A0784F;
+    --brown-dim: rgba(122,78,45,0.1);
+    --brown-border: rgba(122,78,45,0.2);
+    --bg: #FDFAF7;
+    --bg-2: #F5F0EA;
+    --bg-3: #EDE5D8;
+    --text: #1A1208;
+    --text-muted: #7A6E62;
+    --text-soft: #4A3D30;
+    --card-bg: #FFFFFF;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Outfit', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; line-height: 1.2; }
+
+  .section-eyebrow {
+    font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 500;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--brown);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--brown); }
+
+  /* HEADER */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 5% 0 7%; height: 80px; display: flex; align-items: center; justify-content: space-between;
+    background: rgba(253,250,247,0.92); backdrop-filter: blur(16px);
+    border-bottom: 0.5px solid var(--brown-border); transition: background 0.3s;
+    box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+  }
+  .logo { display: flex; flex-direction: column; gap: 2px; align-items: center; }
+  .logo-img { height: 56px; width: auto; max-width: 200px; object-fit: contain; }
+  .logo-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; letter-spacing: 3px; color: var(--text); text-transform: uppercase; }
+  .logo-sub { font-size: 9px; font-weight: 400; letter-spacing: 3px; color: var(--brown); text-transform: uppercase; }
+  nav { display: flex; align-items: center; gap: 36px; }
+  nav a { font-size: 13px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-soft); text-decoration: none; transition: color 0.2s; }
+  nav a:hover { color: var(--brown); }
+  .btn-brown { display: inline-block; padding: 12px 28px; background: var(--brown); color: #fff; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; transition: background 0.2s, transform 0.15s; border-radius: 8px; }
+  .btn-brown:hover { background: var(--brown-dark); transform: translateY(-1px); }
+  .btn-whatsapp { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: var(--brown); color: #fff; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; transition: background 0.2s, transform 0.15s; border-radius: 8px; }
+  .btn-whatsapp:hover { background: var(--brown-dark); transform: translateY(-2px); }
+  .btn-whatsapp svg { width: 18px; height: 18px; fill: #fff; }
+  .btn-outline { display: inline-block; padding: 11px 24px; background: transparent; color: var(--brown); font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border: 1px solid var(--brown-border); transition: background 0.2s; border-radius: 8px; }
+  .btn-outline:hover { background: var(--brown-dim); border-color: var(--brown); }
+
+  /* ── HERO LIGHT ── */
+  .hero {
+    min-height: 100vh; padding-top: 80px;
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    align-items: center; position: relative; overflow: hidden;
+    background: var(--bg-2);
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1800&q=80') center/cover no-repeat;
+    opacity: 0.04; z-index: 0;
+  }
+  .hero-text { padding: 80px 5% 80px 7%; position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--brown); margin-bottom: 28px;
+  }
+  .hero-badge::before { content: ''; display: block; width: 20px; height: 1px; background: var(--brown); }
+  .hero h1 { font-size: clamp(40px, 5vw, 68px); font-weight: 300; color: var(--text); margin-bottom: 20px; letter-spacing: 0.5px; }
+  .hero h1 em { color: var(--brown); font-style: italic; }
+  .hero-desc { font-size: 16px; color: var(--text-soft); line-height: 1.8; margin-bottom: 36px; max-width: 440px; }
+  .hero-cta-group { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .hero-microcopy { font-size: 12px; color: var(--text-muted); letter-spacing: 1px; }
+  .hero-stats { display: flex; gap: 32px; margin-top: 48px; padding-top: 32px; border-top: 0.5px solid var(--brown-border); }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--brown); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; margin-top: 4px; }
+
+  .hero-image-col { position: relative; z-index: 2; height: 100vh; display: flex; align-items: flex-end; justify-content: center; }
+  .hero-photo-wrap { position: relative; width: 100%; max-width: 480px; height: 88vh; }
+  .hero-photo-wrap::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 85%; height: 75%;
+    background: linear-gradient(135deg, var(--bg-3), var(--bg-2));
+    border: 1px solid var(--brown-border);
+    border-radius: 200px 200px 0 0; z-index: 0;
+  }
+  .hero-photo { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; height: 95%; object-fit: cover; object-position: top center; border-radius: 180px 180px 0 0; z-index: 1; }
+  .hero-photo-badge {
+    position: absolute; bottom: 40px; left: -20px; z-index: 3;
+    background: var(--brown); color: #fff;
+    padding: 14px 20px; max-width: 200px;
+    box-shadow: 0 8px 32px rgba(122,78,45,0.25);
+  }
+  .hero-photo-badge .badge-num { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; line-height: 1; }
+  .hero-photo-badge .badge-txt { font-size: 10px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin-top: 3px; }
+
+  /* SECTIONS */
+  section { padding: 96px 5%; }
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-header .section-eyebrow { justify-content: center; }
+  .section-header .section-eyebrow::before { display: none; }
+  .section-header h2 { font-size: clamp(36px, 5vw, 54px); color: var(--text); }
+  .section-header p { font-size: 15px; color: var(--text-soft); max-width: 520px; margin: 16px auto 0; line-height: 1.8; }
+
+  /* DIFERENCIAIS */
+  #diferenciais { background: var(--card-bg); }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--brown-border); border: 1px solid var(--brown-border); }
+  .diff-card { background: var(--card-bg); padding: 40px 32px; transition: background 0.3s; }
+  .diff-card:hover { background: var(--bg-2); }
+  .diff-icon svg { width: 44px; height: 44px; stroke: var(--brown); fill: none; stroke-width: 1.2; margin-bottom: 20px; display: block; }
+  .diff-card h3 { font-size: 22px; font-weight: 400; color: var(--text); margin-bottom: 10px; }
+  .diff-card p { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+
+  /* PORTFÓLIO */
+  #portfolio { background: var(--bg-2); }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-bottom: 48px; }
+  .portfolio-item { position: relative; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; }
+  .portfolio-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; display: block; }
+  .portfolio-item:hover img { transform: scale(1.06); }
+  .portfolio-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,18,8,0.88) 0%, rgba(26,18,8,0.15) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; }
+  .portfolio-overlay h3 { font-size: 26px; font-weight: 400; color: #F5F0EA; margin-bottom: 6px; }
+  .portfolio-overlay p { font-size: 13px; color: #C4B8A8; line-height: 1.6; }
+  .portfolio-tag { display: inline-block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #C9A84C; margin-bottom: 8px; }
+  .portfolio-cta { text-align: center; }
+
+  /* PROCESSO */
+  #processo { background: var(--card-bg); }
+  .steps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 56px; position: relative; }
+  .steps-row::before { content: ''; position: absolute; top: 30px; left: 16.6%; right: 16.6%; height: 1px; background: var(--brown-border); z-index: 0; }
+  .step-card { background: var(--card-bg); padding: 40px 32px; text-align: center; position: relative; z-index: 1; transition: background 0.3s; }
+  .step-card:hover { background: var(--bg-2); }
+  .step-number { width: 60px; height: 60px; border: 1px solid var(--brown-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--brown); background: var(--card-bg); position: relative; z-index: 2; transition: all 0.3s; }
+  .step-card:hover .step-number { background: var(--bg-2); border-color: var(--brown); }
+  .step-card h3 { font-size: 24px; font-weight: 400; color: var(--text); margin-bottom: 12px; }
+  .step-card p { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+  .processo-cta { text-align: center; padding: 48px; border: 1px solid var(--brown-border); background: var(--bg-2); }
+  .processo-cta p { font-size: 13px; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 20px; }
+  .processo-cta h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--text); margin-bottom: 28px; }
+
+  /* FOOTER */
+  footer { background: var(--brown-dark); padding: 64px 5% 32px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.8; margin-top: 16px; max-width: 280px; }
+  .logo-name-footer { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; letter-spacing: 3px; color: #fff; text-transform: uppercase; }
+  .logo-sub-footer { font-size: 9px; font-weight: 400; letter-spacing: 3px; color: #C9A84C; text-transform: uppercase; }
+  .logo-img-footer { height: 40px; width: auto; max-width: 160px; object-fit: contain; }
+  .footer-col h4 { font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C9A84C; margin-bottom: 20px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { font-size: 14px; color: rgba(255,255,255,0.55); margin-bottom: 10px; line-height: 1.5; }
+  .footer-col ul li a { color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: #C9A84C; }
+  .footer-bottom { border-top: 0.5px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom span { font-size: 12px; color: rgba(255,255,255,0.35); letter-spacing: 0.5px; }
+
+  /* FAQ SECTION */
+  .faq { background: var(--bg); color: var(--text); padding: 96px 5%; }
+  .faq-container { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .faq-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 5vw, 54px); font-weight: 300; color: var(--brown); margin-bottom: 24px; }
+  .faq-header p { font-size: 15px; color: var(--text-soft); line-height: 1.8; margin-bottom: 48px; }
+  .faq-list { display: flex; flex-direction: column; gap: 16px; }
+  .faq-item { border: 1px solid var(--brown-border); border-radius: 8px; overflow: hidden; background: var(--card-bg); }
+  .faq-question { padding: 20px 24px; background: var(--card-bg); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.3s; font-weight: 500; color: var(--text); }
+  .faq-question:hover { background: var(--brown-dim); }
+  .faq-question::after { content: '+'; font-size: 20px; font-weight: 300; transition: transform 0.3s; color: var(--brown); }
+  .faq-item.active .faq-question::after { transform: rotate(45deg); }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: var(--card-bg); }
+  .faq-item.active .faq-answer { max-height: 200px; }
+  .faq-answer p { padding: 20px 24px; font-size: 14px; color: var(--text-muted); line-height: 1.8; }
+  .faq-contacts { display: flex; flex-direction: column; gap: 20px; }
+  .faq-contact-card { border: 1px solid var(--brown-border); border-radius: 12px; padding: 32px; background: var(--card-bg); display: flex; align-items: center; gap: 20px; transition: all 0.3s; cursor: pointer; text-decoration: none; color: var(--text); }
+  .faq-contact-card:hover { background: var(--brown-dim); border-color: var(--brown); }
+  .faq-contact-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  .faq-contact-text h3 { font-size: 14px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; color: var(--brown); }
+  .faq-contact-text p { font-size: 13px; color: var(--text-muted); }
+
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+  .fade-in-delay-1 { transition-delay: 0.1s; }
+  .fade-in-delay-2 { transition-delay: 0.2s; }
+  .fade-in-delay-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 768px) {
+    nav { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-image-col { height: 60vw; }
+    .hero-photo-wrap { height: 60vw; max-width: 100%; }
+    .hero-photo-badge { display: none; }
+    .hero-stats { flex-wrap: wrap; gap: 20px; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .steps-row { grid-template-columns: 1fr; }
+    .steps-row::before { display: none; }
+    .faq-container { grid-template-columns: 1fr; gap: 48px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .btn-brown, .btn-outline, .btn-whatsapp { width: 100%; justify-content: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="logo">
+    <img src="Logo-Marrom-Casa-Novo-Marcenaria.webp" alt="Casa Nova Móveis Planejados" class="logo-img">
+  </div>
+  <nav>
+    <a href="#diferenciais">Diferenciais</a>
+    <a href="#portfolio">Nossos Ambientes</a>
+    <a href="#processo">Como Funciona</a>
+  </nav>
+  <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." class="btn-brown" target="_blank" rel="noopener">Falar com Especialista</a>
+</header>
+
+<!-- HERO LIGHT -->
+<section class="hero" id="inicio">
+  <div class="hero-text">
+    <div class="hero-badge">Móveis Planejados Premium</div>
+    <h1>Ambientes que refletem <em>quem você é.</em></h1>
+    <p class="hero-desc">Do projeto à instalação, cuidamos de cada detalhe para entregar ambientes que unem design, funcionalidade e durabilidade.</p>
+    <div class="hero-cta-group">
+      <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20gratuito." class="btn-whatsapp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Solicitar Orçamento Gratuito
+      </a>
+      <span class="hero-microcopy">Sem compromisso · Atendimento em até 24h</span>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">+500</div><div class="stat-label">Projetos entregues</div></div>
+      <div><div class="stat-num">12</div><div class="stat-label">Anos de experiência</div></div>
+      <div><div class="stat-num">100%</div><div class="stat-label">Satisfação garantida</div></div>
+    </div>
+  </div>
+  <div class="hero-image-col">
+    <div class="hero-photo-wrap">
+      <img class="hero-photo" src="foto-dono.webp" alt="Especialista em móveis planejados">
+      <div class="hero-photo-badge">
+        <div class="badge-num">+500</div>
+        <div class="badge-txt">Projetos realizados</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div class="section-header">
+    <div class="section-eyebrow">Por que nos escolher</div>
+    <h2>Cada detalhe faz a diferença.</h2>
+    <p>Cada projeto nasce de uma escuta cuidadosa. Entendemos seu estilo, seu espaço e sua rotina — para criar ambientes que vão muito além da estética.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="diff-card fade-in">
+      <div class="diff-icon"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18M9 5v14M15 5v14"/></svg></div>
+      <h3>Projeto 100% Personalizado</h3>
+      <p>Cada detalhe é pensado exclusivamente para o seu espaço. Nenhum ambiente é igual ao outro.</p>
+    </div>
+    <div class="diff-card fade-in fade-in-delay-1">
+      <div class="diff-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <h3>Materiais de Alto Padrão</h3>
+      <p>Trabalhamos apenas com fornecedores selecionados, garantindo acabamento e durabilidade excepcionais.</p>
+    </div>
+    <div class="diff-card fade-in fade-in-delay-2">
+      <div class="diff-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Garantia e Pós-entrega</h3>
+      <p>Nosso compromisso vai até você estar completamente satisfeito com cada centímetro do seu ambiente.</p>
+    </div>
+    <div class="diff-card fade-in fade-in-delay-3">
+      <div class="diff-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg></div>
+      <h3>Prazo que se Cumpre</h3>
+      <p>Planejamos cada etapa com rigor para entregar seu projeto no prazo combinado, sem surpresas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO -->
+<section id="portfolio">
+  <div class="section-header">
+    <div class="section-eyebrow">Nossos Ambientes</div>
+    <h2>Cada detalhe, uma obra.</h2>
+    <p>Conheça alguns dos ambientes que transformamos em extensões da personalidade de nossos clientes.</p>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-item fade-in">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&q=80" alt="Cozinha planejada" loading="lazy">
+      <div class="portfolio-overlay"><span class="portfolio-tag">Espaço gourmet</span><h3>Cozinhas Planejadas</h3><p>O coração da casa, projetado com funcionalidade e sofisticação.</p></div>
+    </div>
+    <div class="portfolio-item fade-in fade-in-delay-1">
+      <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900&q=80" alt="Dormitório planejado" loading="lazy">
+      <div class="portfolio-overlay"><span class="portfolio-tag">Descanso & Refúgio</span><h3>Dormitórios & Suítes</h3><p>Organização inteligente e elegância atemporal para seu descanso.</p></div>
+    </div>
+    <div class="portfolio-item fade-in fade-in-delay-2">
+      <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=900&q=80" alt="Home office" loading="lazy">
+      <div class="portfolio-overlay"><span class="portfolio-tag">Foco & Produtividade</span><h3>Home Office</h3><p>Produtividade e conforto com o padrão que você merece.</p></div>
+    </div>
+    <div class="portfolio-item fade-in fade-in-delay-3">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80" alt="Sala planejada" loading="lazy">
+      <div class="portfolio-overlay"><span class="portfolio-tag">Convívio & Elegância</span><h3>Salas & Ambientes Sociais</h3><p>Espaços que convidam a reunir quem você ama.</p></div>
+    </div>
+  </div>
+  <div class="portfolio-cta">
+    <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20ver%20mais%20projetos." class="btn-outline" target="_blank" rel="noopener">Ver Mais Projetos no WhatsApp →</a>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="section-header">
+    <div class="section-eyebrow">Como Funciona</div>
+    <h2>Do sonho à realidade, em 3 passos.</h2>
+  </div>
+  <div class="steps-row">
+    <div class="step-card fade-in">
+      <div class="step-number">1</div>
+      <h3>Conversa & Visita</h3>
+      <p>Entendemos seus desejos, visitamos seu espaço e coletamos as medidas com precisão.</p>
+    </div>
+    <div class="step-card fade-in fade-in-delay-1">
+      <div class="step-number">2</div>
+      <h3>Projeto & Aprovação</h3>
+      <p>Criamos o projeto 3D. Você visualiza tudo antes da produção e aprova cada detalhe.</p>
+    </div>
+    <div class="step-card fade-in fade-in-delay-2">
+      <div class="step-number">3</div>
+      <h3>Produção & Entrega</h3>
+      <p>Fabricamos e instalamos com cuidado. Entrega no prazo, com garantia total e suporte.</p>
+    </div>
+  </div>
+  <div class="processo-cta fade-in">
+    <p>Pronto para transformar seu espaço?</p>
+    <h3>Seu projeto começa com uma conversa.</h3>
+    <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20come%C3%A7ar%20meu%20projeto." class="btn-whatsapp" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Quero Falar com um Especialista
+    </a>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq" id="faq">
+  <div class="faq-container">
+    <div class="faq-header">
+      <h2>Dúvidas Frequentes</h2>
+      <p>Se por um acaso você não encontrar sua resposta aqui, basta entrar em contato conosco via WhatsApp ou E-mail:</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">Quais documentos preciso para comprar um móvel?</div>
+          <div class="faq-answer"><p>Você precisará apresentar documentação pessoal válida (RG ou CNH), CPF e comprovante de residência. Para pagamentos parcelados, também solicitamos referências bancárias.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Preciso de entrada para financiar um projeto?</div>
+          <div class="faq-answer"><p>Sim, geralmente solicitamos uma entrada de 30 a 50% do valor total. O restante pode ser financiado em até 24 parcelas, dependendo da instituição financeira.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Posso visitar o showroom antes de fechar?</div>
+          <div class="faq-answer"><p>Absolutamente! Recomendamos agendamento prévio para garantir uma experiência melhor e atendimento especializado. Você pode agendar via WhatsApp ou ligando para (11) 99999-9999.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Vocês só trabalham com estúdios?</div>
+          <div class="faq-answer"><p>Não, trabalhamos com apartamentos, casas, escritórios e espaços comerciais de todos os tamanhos. Cada projeto é personalizado conforme suas necessidades.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Vocês ajudam com o processo de financiamento?</div>
+          <div class="faq-answer"><p>Sim, temos parcerias com instituições financeiras e podemos orientar você sobre as melhores opções de crédito disponíveis.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="faq-contacts">
+      <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida." class="faq-contact-card" target="_blank" rel="noopener">
+        <div class="faq-contact-icon">💬</div>
+        <div class="faq-contact-text">
+          <h3>Atendimento por WhatsApp</h3>
+          <p>Clique aqui para tirar suas dúvidas</p>
+        </div>
+      </a>
+      <a href="mailto:contato@casanovamoveis.com.br" class="faq-contact-card">
+        <div class="faq-contact-icon">✉️</div>
+        <div class="faq-contact-text">
+          <h3>Atendimento por Mail</h3>
+          <p>Clique aqui e mande um email</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div><img src="Logo-Marrom-Casa-Novo-Marcenaria.webp" alt="Casa Nova Móveis Planejados" class="logo-img-footer"></div>
+      <p>Transformamos espaços em experiências únicas de bem-estar e sofisticação. Cada projeto, uma obra exclusiva.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li>📍 Av. das Flores, 1.250<br>Bairro Jardins — São Paulo, SP</li>
+        <li>📞 (11) 99999-9999</li>
+        <li>✉️ contato@casanovamoveis.com.br</li>
+        <li>🕐 Seg–Sex: 9h às 18h</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Redes Sociais</h4>
+      <ul>
+        <li><a href="#" target="_blank">Instagram: @casanovamoveis</a></li>
+        <li><a href="https://wa.me/5511999999999" target="_blank">WhatsApp: (11) 99999-9999</a></li>
+        <li><a href="#" target="_blank">Pinterest: /casanovamoveis</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>CNPJ: 00.000.000/0001-00 · Casa Nova Móveis Planejados Ltda.</span>
+    <span>© 2025 Casa Nova. Todos os direitos reservados.</span>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => { if (el.isIntersecting) { el.target.classList.add('visible'); observer.unobserve(el.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.hero .fade-in').forEach(el => setTimeout(() => el.classList.add('visible'), 200));
+  });
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.style.boxShadow = window.scrollY > 80 ? '0 2px 30px rgba(0,0,0,0.1)' : '0 1px 20px rgba(0,0,0,0.06)';
+  });
+  // FAQ Accordion
+  document.querySelectorAll('.faq-question').forEach(question => {
+    question.addEventListener('click', () => {
+      const item = question.parentElement;
+      const isActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(faqItem => faqItem.classList.remove('active'));
+      if (!isActive) item.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
